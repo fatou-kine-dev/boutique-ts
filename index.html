@@ -12,11 +12,11 @@
     </header>
 
     <main>
-      <section class="page">
+      <section>
         <div class="filtres">
           <input
-            type="search"
             id="recherche"
+            type="search"
             placeholder="Rechercher un produit"
           />
           <select id="filtre-categorie">
@@ -26,6 +26,12 @@
             <option value="accessoires">Accessoires</option>
             <option value="maison">Maison</option>
           </select>
+          <select id="tri">
+            <option value="aucun">Ordre du catalogue</option>
+            <option value="prix-croissant">Prix croissant</option>
+            <option value="prix-decroissant">Prix décroissant</option>
+            <option value="nom">Nom (A à Z)</option>
+          </select>
         </div>
 
         <div id="catalogue" class="grille"></div>
@@ -33,7 +39,26 @@
 
       <aside class="panier">
         <h2>Mon panier</h2>
+        <p id="panier-vide">Votre panier est vide.</p>
         <ul id="lignes-panier"></ul>
+        <button id="vider-panier" type="button" disabled>
+          Vider le panier
+        </button>
+
+        <form id="form-promo">
+          <label for="code-promo">Code promo</label>
+          <input
+            id="code-promo"
+            type="text"
+            placeholder="Ex. TERANGA10"
+          />
+          <button type="submit">Appliquer</button>
+        </form>
+        <p id="message-promo"></p>
+
+        <p>Sous-total : <span id="sous-total">0 F CFA</span></p>
+        <p>Remise : <span id="remise">0 F CFA</span></p>
+        <p>Livraison : <span id="livraison">Offerte</span></p>
         <p class="total">Total : <strong id="total">0 F CFA</strong></p>
       </aside>
     </main>
